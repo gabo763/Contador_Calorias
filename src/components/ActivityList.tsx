@@ -1,13 +1,16 @@
 import type { Ativi } from "../types"
 import { categories } from "../data/categories"
-import { useMemo } from "react"
-
+import { useMemo} from "react"
+import { PencilSquareIcon} from "@heroicons/react/24/outline"
+import type { ActivityActions } from "../reducers/activityReducer"
 
 type ActivityListProps = {
-    activities: Ativi[]
+    activities: Ativi[],
+    dispatch: React.Dispatch<ActivityActions>
+
 }
 
-function ActivityList({activities}: ActivityListProps) {
+function ActivityList({activities, dispatch}: ActivityListProps) {
 
 //useMemo lo que hace es que cada que escuche algo en el estado que se le pase se va a ejecutar
     const categoryName = useMemo(() => (
@@ -33,6 +36,13 @@ function ActivityList({activities}: ActivityListProps) {
                 <p className="font-black text-4xl text-lime-500">
                     {activity.calories} {''} <span>Calorias</span>
                 </p>
+            </div>
+            <div className="flex gap-5 items-center">
+                <button
+                onClick={() => dispatch({type: "set-activeId", payload: {id : activity.id}})}>
+                    <PencilSquareIcon
+                    className="h-8 w-8 text-gray-800"/>
+                </button>
             </div>
         </div>
       ))}

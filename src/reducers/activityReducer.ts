@@ -3,16 +3,18 @@ import type {Ativi} from "../types"
 
 
 
-export type ActivityActions = {
-    type: 'save-activity', payload: {newActivity : Ativi}
-}
+export type ActivityActions = 
+{type: 'save-activity', payload: {newActivity : Ativi}}|
+{type: 'set-activeId', payload: {id : Ativi['id']}}
 
 type ActivityState = {
-    activities: Ativi[]
+    activities: Ativi[],
+    activeId: Ativi['id']
 }
 
 export const initialState : ActivityState = {
-    activities : []
+    activities : [],
+    activeId : ''
 }
 
 export const activityReducer = (state : ActivityState = initialState, action: ActivityActions) => {
@@ -23,6 +25,13 @@ export const activityReducer = (state : ActivityState = initialState, action: Ac
         return {
             ...state, activities: [...state.activities, action.payload.newActivity]
 
+        }
+    }
+
+    if(action.type === 'set-activeId'){
+        return {
+            ...state,
+            activeId: action.payload.id
         }
     }
 
