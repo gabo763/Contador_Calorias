@@ -1,16 +1,17 @@
 
-import { useState, type Dispatch } from "react"
+import { useState, type Dispatch, useEffect } from "react"
 import { v4 as uuidv4} from "uuid"
 import type { Ativi } from "../types"
 import { categories } from "../data/categories"
-import type { ActivityActions } from "../reducers/activityReducer"
+import type { ActivityActions, ActivityState } from "../reducers/activityReducer"
 
 type FormProps = {
-    dispatch: Dispatch<ActivityActions>
+    dispatch: Dispatch<ActivityActions>,
+    state: ActivityState
 }
 
 
-function Form({dispatch} : FormProps) {
+function Form({dispatch, state} : FormProps) {
 
     const initialState : Ativi = {
         id: uuidv4(),
@@ -20,6 +21,15 @@ function Form({dispatch} : FormProps) {
     }
 
     const [actividad, setActividad] = useState<Ativi>(initialState) 
+
+    useEffect(() => {
+
+        if(state.activeId){
+            const selectedActivity = state.activities.filter(stateActivity => stateActivity.id === state.activeId)[0]
+            setActividad(selectedActivity)
+        }
+
+    }, [state.activeId])
 
     const handleChange = (e : React.ChangeEvent<HTMLSelectElement> | React.ChangeEvent<HTMLInputElement>) => {
 
